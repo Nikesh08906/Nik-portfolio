@@ -1,48 +1,51 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { stats } from '../data/content';
-import { gsap, prefersReducedMotion } from '../lib/gsap';
+import { gsap } from '../lib/gsap';
 import { cn } from '../lib/cn';
 
 /** Big numbers strip. Each number counts up from 0 the first time the strip scrolls into view. */
 export function Stats() {
   const ref = useRef<HTMLElement>(null);
 
-  useLayoutEffect(() => {
-    if (prefersReducedMotion() || !ref.current) return;
-    const ctx = gsap.context(() => {
-      const nodes = gsap.utils.toArray<HTMLElement>('[data-count]');
-      nodes.forEach((n) => (n.textContent = '0'));
-      gsap.from('[data-stat]', {
-        autoAlpha: 0,
-        y: 24,
-        duration: 0.6,
-        stagger: 0.07,
-        scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true },
-        onStart: () => {
-          nodes.forEach((n, i) => {
-            const target = Number(n.dataset.count);
-            const o = { v: 0 };
-            gsap.to(o, {
-              v: target,
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || !document.documentElement.classList.contains('motion')) return;
+    const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-count]'));
+    nodes.forEach((n) => (n.textContent = '0'));
+    const tweens: gsap.core.Tween[] = [];
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        nodes.forEach((n, i) => {
+          const value = { v: 0 };
+          tweens.push(
+            gsap.to(value, {
+              v: Number(n.dataset.count),
               duration: 0.8,
               delay: i * 0.07,
               ease: 'power2.out',
-              onUpdate: () => (n.textContent = String(Math.round(o.v))),
-            });
-          });
-        },
-      });
-    }, ref);
-    return () => ctx.revert();
+              onUpdate: () => (n.textContent = String(Math.round(value.v))),
+            }),
+          );
+        });
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    io.observe(root);
+    return () => {
+      io.disconnect();
+      tweens.forEach((t) => t.kill());
+      nodes.forEach((n) => (n.textContent = n.dataset.count ?? ''));
+    };
   }, []);
 
   return (
     <section ref={ref} id="stats" aria-label="Highlights" className="container-x">
-      <dl className="grid grid-cols-2 border-y border-line lg:grid-cols-4">
+      <dl data-reveal="stagger" className="grid grid-cols-2 border-y border-line lg:grid-cols-4">
         {stats.map((s, i) => (
           <div
             key={s.label}
-            data-stat
             className={cn(
               'flex flex-col gap-3 border-line px-1 py-10 sm:px-6 md:py-14',
               i % 2 === 1 && 'border-l pl-5',

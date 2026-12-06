@@ -15,8 +15,29 @@ const BASE = `${import.meta.env.BASE_URL}mediapipe`;
 /** ~30 detections per second is plenty for a cursor and keeps laptops cool. */
 const MIN_INTERVAL_MS = 30;
 
+const TELEMETRY_HOST = 'https://odml.pa.googleapis.com/';
+let telemetryBlocked = false;
+
+/**
+ * MediaPipe Tasks reports usage statistics to Google about once a minute, with no option to turn
+ * it off. This site promises that nothing leaves the device, so those requests are answered locally
+ * and never sent (the Content-Security-Policy would block them anyway, but noisily).
+ */
+function blockMediaPipeTelemetry() {
+  if (telemetryBlocked) return;
+  telemetryBlocked = true;
+  const fetch = window.fetch.bind(window);
+  window.fetch = (input, init) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+    return url.startsWith(TELEMETRY_HOST)
+      ? Promise.resolve(new Response(null, { status: 204 }))
+      : fetch(input, init);
+  };
+}
+
 /** Loads MediaPipe only now (dynamic import), self-hosted, GPU first with a CPU fallback. */
 async function createLandmarker(): Promise<HandLandmarker> {
+  blockMediaPipeTelemetry();
   const { FilesetResolver, HandLandmarker } = await import('@mediapipe/tasks-vision');
   const fileset = await FilesetResolver.forVisionTasks(BASE);
   const make = (delegate: 'GPU' | 'CPU') =>

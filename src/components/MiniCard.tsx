@@ -2,7 +2,7 @@ import type { MiniProject } from '../data/content';
 import { isTodo } from '../data/content';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { SiGithub } from 'react-icons/si';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useRef, type PointerEvent } from 'react';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -51,7 +51,7 @@ export function MiniCard({ project }: { project: MiniProject }) {
   ].filter(Boolean) as { href: string; label: string; icon: typeof SiGithub }[];
 
   return (
-    <motion.article
+    <m.article
       onPointerMove={onMove}
       onPointerEnter={onEnter}
       onPointerLeave={onLeave}
@@ -59,7 +59,7 @@ export function MiniCard({ project }: { project: MiniProject }) {
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-accent/30 hover:shadow-[0_30px_80px_-40px_rgb(60_232_255/0.4)]"
     >
       {tilt && (
-        <motion.div
+        <m.div
           aria-hidden="true"
           style={{ background: glare }}
           className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -119,6 +119,6 @@ export function MiniCard({ project }: { project: MiniProject }) {
           </div>
         )}
       </div>
-    </motion.article>
+    </m.article>
   );
 }

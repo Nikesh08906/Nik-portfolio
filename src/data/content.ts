@@ -108,7 +108,7 @@ export const profile = {
   bio: 'TODO: 2–3 lines about you — what you study or do, what you love building, and what you want to work on next.',
   email: 'TODO: you@example.com',
   resume: '/resume.pdf', // TODO: drop your résumé at public/resume.pdf
-  siteUrl: 'TODO: https://your-domain.vercel.app',
+  siteUrl: 'TODO: https://your-domain.vercel.app', // TODO: your live URL (until then Vercel's production URL is used)
   sourceUrl: 'https://github.com/Nikesh08906/Nik-portfolio',
   /** Formspree form id (the part after formspree.io/f/). Leave TODO to use a mailto: fallback. */
   formspreeId: 'TODO: formspree id',
@@ -121,6 +121,15 @@ export const socials: Social[] = [
   { label: 'LinkedIn', href: 'TODO: https://www.linkedin.com/in/your-handle', icon: 'linkedin' },
   { label: 'YouTube', href: 'https://www.youtube.com/@petlove113', icon: 'youtube' },
 ];
+
+/** Search results and link previews (the preview image is public/og.png: see scripts/make-og.mjs). */
+export const seo = {
+  title: `${profile.name} — ${profile.title}`,
+  description:
+    'Portfolio of Sri Nikesh, an AI and full stack developer who builds AI tools you can control with your hands. Selected work: Naniksa, AHAL AI and more.',
+  ogImageAlt: 'Sri Nikesh, AI & Full Stack Developer: I build AI tools you can control with your hands.',
+  locale: 'en_IN',
+};
 
 // ─── NAV ────────────────────────────────────────────────────────────────────
 

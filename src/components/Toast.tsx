@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { ToastContext } from './toast-context';
 
@@ -29,7 +29,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       >
         <AnimatePresence>
           {toast && (
-            <motion.p
+            <m.p
               key={toast.id}
               initial={{ opacity: 0, y: -12, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -39,7 +39,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             >
               <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
               {toast.message}
-            </motion.p>
+            </m.p>
           )}
         </AnimatePresence>
       </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 /** Current time in a given IANA timezone, as "HH:MM:SS" (24h). Updates every second. */
 export function useLiveTime(timeZone: string, withSeconds = true): string {
@@ -20,11 +20,17 @@ export function useLiveTime(timeZone: string, withSeconds = true): string {
     };
   }, []);
 
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone,
-    hour: '2-digit',
-    minute: '2-digit',
-    second: withSeconds ? '2-digit' : undefined,
-    hour12: false,
-  }).format(now);
+  // Creating an Intl formatter is expensive; build it once per clock, not once per tick.
+  const format = useMemo(
+    () =>
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: withSeconds ? '2-digit' : undefined,
+        hour12: false,
+      }),
+    [timeZone, withSeconds],
+  );
+  return format.format(now);
 }

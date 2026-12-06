@@ -1,44 +1,34 @@
-import { useLayoutEffect } from 'react';
-import { gsap, prefersReducedMotion, ScrollTrigger } from '../lib/gsap';
+import { useEffect } from 'react';
+
+const SELECTOR = '[data-reveal], [data-reveal-text]';
 
 /**
- * Fades up every element marked `data-reveal` as it enters the viewport, in small staggered batches.
- * `data-reveal="stagger"` on a parent reveals its direct children one after another instead.
+ * One IntersectionObserver for every scroll reveal on the page.
+ * It only adds the `.is-revealed` class (plus stagger indices); the animation itself is CSS.
+ * The hidden starting state applies only when <html> has `.motion` (see main.tsx).
  */
 export function useScrollReveals(): void {
-  useLayoutEffect(() => {
-    if (prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      const singles = gsap.utils.toArray<HTMLElement>('[data-reveal="true"], [data-reveal=""]');
-      gsap.set(singles, { autoAlpha: 0, y: 28 });
-      ScrollTrigger.batch(singles, {
-        start: 'top 90%',
-        once: true,
-        onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 }),
-      });
-
-      gsap.utils.toArray<HTMLElement>('[data-reveal="stagger"]').forEach((parent) => {
-        const children = Array.from(parent.children);
-        gsap.from(children, {
-          autoAlpha: 0,
-          y: 16,
-          duration: 0.5,
-          stagger: Math.min(0.04, 0.3 / children.length),
-          scrollTrigger: { trigger: parent, start: 'top 90%', once: true },
+  useEffect(() => {
+    if (!document.documentElement.classList.contains('motion')) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target as HTMLElement);
+        entering.forEach((el, n) => {
+          if (el.dataset.reveal === 'stagger') {
+            const kids = Array.from(el.children) as HTMLElement[];
+            // keep the whole list inside the 0.8s budget
+            el.style.setProperty('--step', `${Math.min(40, Math.round(300 / Math.max(kids.length, 1)))}ms`);
+            kids.forEach((kid, i) => kid.style.setProperty('--i', String(i)));
+          } else if (el.dataset.reveal !== undefined) {
+            el.style.setProperty('--delay', `${Math.min(n, 4) * 80}ms`);
+          }
+          el.classList.add('is-revealed');
+          io.unobserve(el);
         });
-      });
-    });
-    // Triggers were created by many components in mount order; sort them by page position
-    // (so pin spacing from the Journey section is accounted for), then recompute.
-    ScrollTrigger.sort();
-    ScrollTrigger.refresh();
-    // Fonts and images change layout after first paint; recompute trigger positions once they settle.
-    const refresh = () => ScrollTrigger.refresh();
-    document.fonts?.ready.then(refresh);
-    window.addEventListener('load', refresh);
-    return () => {
-      window.removeEventListener('load', refresh);
-      ctx.revert();
-    };
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    document.querySelectorAll(SELECTOR).forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 }

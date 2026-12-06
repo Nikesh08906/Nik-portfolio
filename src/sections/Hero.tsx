@@ -1,32 +1,32 @@
-import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { useLayoutEffect, useRef, type CSSProperties, type RefObject } from 'react';
 import { FiArrowDownRight, FiDownload } from 'react-icons/fi';
 import { heroChips, profile } from '../data/content';
 import { ButtonLink } from '../components/Button';
 import { Chip } from '../components/Chip';
 import { StatusPill } from '../components/StatusPill';
 import { GestureButton } from '../gestures/GestureButton';
-import { gsap, prefersReducedMotion } from '../lib/gsap';
 import { onIntroDone } from '../lib/intro';
 import { HeroCanvas } from '../three/HeroCanvas';
 
-/** Hero entrance, played when the preloader lifts (or straight away on repeat visits). */
+/**
+ * Hero entrance, played when the preloader lifts (or straight away on repeat visits).
+ * The headline is painted from the very first frame, under the preloader, so it counts as
+ * the Largest Contentful Paint immediately. When the intro starts it drops into its masks
+ * for one frame and rises; the other hero items fade up after it (CSS, see globals.css).
+ */
 function useHeroIntro(root: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
-    if (prefersReducedMotion() || !root.current) return;
-    let stop = () => {};
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
-      tl.from('[data-hero-line]', { yPercent: 105, duration: 0.8, stagger: 0.08 })
-        .from('[data-hero-backdrop]', { autoAlpha: 0, duration: 0.8 }, 0)
-        .from('[data-intro]', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.05, ease: 'power3.out' }, 0.2);
-      stop = onIntroDone(() => tl.play());
-    }, root);
-    return () => {
-      stop();
-      ctx.revert();
-    };
+    const el = root.current;
+    if (!el) return;
+    return onIntroDone(() => {
+      el.classList.add('hero-drop');
+      void el.offsetHeight; // commit the dropped state before transitioning out of it
+      el.classList.remove('hero-drop', 'hero-pending');
+    });
   }, [root]);
 }
+
+const order = (i: number) => ({ '--i': i }) as CSSProperties;
 
 /**
  * Static glow + rings: shown instantly, kept on phones / low-power devices,
@@ -39,7 +39,7 @@ function HeroBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      <div className="absolute top-1/2 left-[62%] aspect-square w-[min(85vw,52rem)] -translate-x-1/2 -translate-y-1/2 sm:left-[70%]">
+      <div className="absolute top-1/2 left-[62%] aspect-square w-[min(85vw,52rem)] -translate-x-1/2 -translate-y-1/2 sm:left-[82%] lg:left-[70%] [@media(max-height:500px)_and_(orientation:landscape)]:left-[82%] [@media(max-height:500px)_and_(orientation:landscape)]:w-[110vh]">
         <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgb(60_232_255/0.22),transparent_65%)] blur-2xl" />
         <div className="absolute inset-[30%] rounded-full border border-accent/25" />
         <div className="absolute inset-[22%] rounded-full border border-dashed border-line-strong" />
@@ -61,49 +61,54 @@ export function Hero() {
       ref={ref}
       id="top"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[100svh] flex-col"
+      className="hero-pending relative flex min-h-[100svh] flex-col"
     >
       <HeroBackdrop />
 
       <div className="container-x relative flex items-center justify-between pt-6">
         <a
           data-intro
+          style={order(0)}
           href="#top"
           className="font-display text-lg font-bold"
           aria-label={`${profile.name}, home`}
         >
           SN<span className="text-accent">.</span>
         </a>
-        <div data-intro>
+        <div data-intro style={order(1)}>
           <StatusPill />
         </div>
       </div>
 
       <div className="container-x relative flex flex-1 flex-col justify-center py-16">
-        <p data-intro className="eyebrow mb-6">
+        <p data-intro style={order(0)} className="eyebrow mb-6">
           {profile.title}
         </p>
         <h1
           id="hero-heading"
-          className="text-[clamp(4rem,15vw,12rem)] leading-[0.86] font-bold tracking-[-0.055em]"
+          className="text-[clamp(4rem,15vw,12rem)] leading-[0.86] font-bold tracking-[-0.055em] [@media(max-height:500px)_and_(orientation:landscape)]:text-[clamp(3rem,19vh,6rem)]"
         >
           <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
-            <span data-hero-line className="block">
+            <span data-hero-line style={order(0)} className="block">
               {profile.firstName}
             </span>
           </span>
           <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
-            <span data-hero-line className="block">
+            <span data-hero-line style={order(1)} className="block">
               {profile.lastName}
               <span className="text-accent drop-shadow-[0_0_24px_rgb(60_232_255/0.7)]">.</span>
             </span>
           </span>
         </h1>
-        <p data-intro className="mt-8 max-w-xl text-xl leading-snug text-text/90 sm:text-2xl">
+        <p
+          data-intro
+          style={order(2)}
+          className="mt-8 max-w-xl text-xl leading-snug text-text/90 sm:text-2xl"
+        >
           {profile.pitch}
         </p>
 
-        <div data-intro className="mt-10 flex flex-wrap gap-3">
+        <div data-intro style={order(3)} className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="#work">
             See my work
             <FiArrowDownRight
@@ -117,7 +122,7 @@ export function Hero() {
           </ButtonLink>
         </div>
 
-        <ul data-intro aria-label="Main technologies" className="mt-10 flex flex-wrap gap-2">
+        <ul data-intro style={order(4)} aria-label="Main technologies" className="mt-10 flex flex-wrap gap-2">
           {heroChips.map((c) => (
             <li key={c}>
               <Chip label={c} size="sm" />
@@ -129,6 +134,7 @@ export function Hero() {
       <div className="container-x relative flex items-end justify-between gap-6 pb-28 sm:pb-32">
         <a
           data-intro
+          style={order(5)}
           href="#stats"
           className="eyebrow group flex items-center gap-3 transition-colors hover:text-text"
         >
@@ -137,7 +143,7 @@ export function Hero() {
           </span>
           Scroll
         </a>
-        <div data-intro>
+        <div data-intro style={order(5)}>
           <GestureButton />
         </div>
       </div>
