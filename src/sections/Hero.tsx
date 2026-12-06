@@ -7,6 +7,7 @@ import { StatusPill } from '../components/StatusPill';
 import { GestureButton } from '../gestures/GestureButton';
 import { gsap, prefersReducedMotion } from '../lib/gsap';
 import { onIntroDone } from '../lib/intro';
+import { HeroCanvas } from '../three/HeroCanvas';
 
 /** Hero entrance, played when the preloader lifts (or straight away on repeat visits). */
 function useHeroIntro(root: RefObject<HTMLElement | null>) {
@@ -16,7 +17,7 @@ function useHeroIntro(root: RefObject<HTMLElement | null>) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
       tl.from('[data-hero-line]', { yPercent: 105, duration: 0.8, stagger: 0.08 })
-        .from('[data-hero-backdrop]', { autoAlpha: 0, scale: 0.85, duration: 0.8 }, 0)
+        .from('[data-hero-backdrop]', { autoAlpha: 0, duration: 0.8 }, 0)
         .from('[data-intro]', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.05, ease: 'power3.out' }, 0.2);
       stop = onIntroDone(() => tl.play());
     }, root);
@@ -27,7 +28,10 @@ function useHeroIntro(root: RefObject<HTMLElement | null>) {
   }, [root]);
 }
 
-/** Static glow + rings. Stand-in for the 3D scene (Phase 3) and its fallback on low-end devices. */
+/**
+ * Static glow + rings: shown instantly, kept on phones / low-power devices,
+ * and covered by the 3D scene (which fades in on top) everywhere else.
+ */
 function HeroBackdrop() {
   return (
     <div
@@ -42,6 +46,7 @@ function HeroBackdrop() {
         <div className="absolute inset-[10%] rounded-full border border-line" />
         <div className="absolute inset-[44%] rounded-full bg-accent/80 shadow-[0_0_80px_20px_rgb(60_232_255/0.35)] blur-[2px]" />
       </div>
+      <HeroCanvas />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
     </div>
   );

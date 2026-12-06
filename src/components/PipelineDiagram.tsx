@@ -20,18 +20,23 @@ export function PipelineDiagram({ steps, label }: { steps: PipelineStep[]; label
       tl.from(ref.current, { autoAlpha: 0, y: 30, duration: 0.6 });
       steps.forEach((_, i) => {
         const at = 0.25 + i * 0.16;
-        tl.from(`[data-pipeline-step="${i}"] [data-box]`, { autoAlpha: 0, x: -18, duration: 0.45 }, at)
-          .fromTo(
-            `[data-pipeline-step="${i}"] [data-badge]`,
-            { boxShadow: '0 0 0 0 rgb(60 232 255 / 0)' },
-            { boxShadow: '0 0 22px 2px rgb(60 232 255 / 0.55)', duration: 0.2, yoyo: true, repeat: 1 },
-            at + 0.1,
-          )
-          .from(
+        tl.from(
+          `[data-pipeline-step="${i}"] [data-box]`,
+          { autoAlpha: 0, x: -18, duration: 0.45 },
+          at,
+        ).fromTo(
+          `[data-pipeline-step="${i}"] [data-badge]`,
+          { boxShadow: '0 0 0 0 rgb(60 232 255 / 0)' },
+          { boxShadow: '0 0 22px 2px rgb(60 232 255 / 0.55)', duration: 0.2, yoyo: true, repeat: 1 },
+          at + 0.1,
+        );
+        if (i < steps.length - 1) {
+          tl.from(
             `[data-pipeline-arrow="${i}"]`,
             { scaleY: 0, transformOrigin: 'top', duration: 0.2 },
             at + 0.25,
           );
+        }
       });
     }, ref);
     return () => ctx.revert();

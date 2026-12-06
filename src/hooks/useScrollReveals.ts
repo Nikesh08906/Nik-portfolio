@@ -9,7 +9,7 @@ export function useScrollReveals(): void {
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
-      const singles = gsap.utils.toArray<HTMLElement>('[data-reveal=""], [data-reveal="up"]');
+      const singles = gsap.utils.toArray<HTMLElement>('[data-reveal="true"], [data-reveal=""]');
       gsap.set(singles, { autoAlpha: 0, y: 28 });
       ScrollTrigger.batch(singles, {
         start: 'top 90%',
