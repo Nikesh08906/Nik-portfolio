@@ -109,7 +109,7 @@ export const profile = {
   email: 'TODO: you@example.com',
   resume: '/resume.pdf', // TODO: drop your résumé at public/resume.pdf
   siteUrl: 'TODO: https://your-domain.vercel.app',
-  sourceUrl: 'https://github.com/Nikesh08906/nik-portfolio',
+  sourceUrl: 'https://github.com/Nikesh08906/Nik-portfolio',
   /** Formspree form id (the part after formspree.io/f/). Leave TODO to use a mailto: fallback. */
   formspreeId: 'TODO: formspree id',
 };
@@ -203,7 +203,7 @@ export const moreProjects: MiniProject[] = [
     title: 'This portfolio',
     description: 'A portfolio you can scroll and click with hand gestures, running fully in the browser.',
     tags: ['React', 'Three.js', 'MediaPipe'],
-    github: 'https://github.com/Nikesh08906/nik-portfolio',
+    github: 'https://github.com/Nikesh08906/Nik-portfolio',
     demo: 'TODO: live link',
   },
   {

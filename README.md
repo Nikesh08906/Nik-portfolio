@@ -25,7 +25,7 @@ Put your résumé at `public/resume.pdf` and project previews in `public/project
 ## Build phases
 
 - [x] Phase 1 — setup, design system, navbar, all sections with static content
-- [ ] Phase 2 — GSAP/Lenis scroll animations, preloader, custom cursor
+- [x] Phase 2 — GSAP/Lenis scroll animations, preloader, custom cursor
 - [ ] Phase 3 — 3D hero scene
 - [ ] Phase 4 — gesture mode (MediaPipe)
 - [ ] Phase 5 — responsive polish, performance, SEO, Vercel deploy

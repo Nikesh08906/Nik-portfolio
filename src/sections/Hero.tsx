@@ -1,52 +1,104 @@
+import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { FiArrowDownRight, FiDownload } from 'react-icons/fi';
 import { heroChips, profile } from '../data/content';
 import { ButtonLink } from '../components/Button';
 import { Chip } from '../components/Chip';
 import { StatusPill } from '../components/StatusPill';
 import { GestureButton } from '../gestures/GestureButton';
+import { gsap, prefersReducedMotion } from '../lib/gsap';
+import { onIntroDone } from '../lib/intro';
+
+/** Hero entrance, played when the preloader lifts (or straight away on repeat visits). */
+function useHeroIntro(root: RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    if (prefersReducedMotion() || !root.current) return;
+    let stop = () => {};
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+      tl.from('[data-hero-line]', { yPercent: 105, duration: 0.8, stagger: 0.08 })
+        .from('[data-hero-backdrop]', { autoAlpha: 0, scale: 0.85, duration: 0.8 }, 0)
+        .from('[data-intro]', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.05, ease: 'power3.out' }, 0.2);
+      stop = onIntroDone(() => tl.play());
+    }, root);
+    return () => {
+      stop();
+      ctx.revert();
+    };
+  }, [root]);
+}
 
 /** Static glow + rings. Stand-in for the 3D scene (Phase 3) and its fallback on low-end devices. */
 function HeroBackdrop() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      data-hero-backdrop
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
       <div className="absolute top-1/2 left-[62%] aspect-square w-[min(85vw,52rem)] -translate-x-1/2 -translate-y-1/2 sm:left-[70%]">
         <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle,rgb(60_232_255/0.22),transparent_65%)] blur-2xl" />
-        <div className="border-accent/25 absolute inset-[30%] rounded-full border" />
-        <div className="border-line-strong absolute inset-[22%] rounded-full border border-dashed" />
-        <div className="border-line absolute inset-[10%] rounded-full border" />
-        <div className="bg-accent/80 absolute inset-[44%] rounded-full shadow-[0_0_80px_20px_rgb(60_232_255/0.35)] blur-[2px]" />
+        <div className="absolute inset-[30%] rounded-full border border-accent/25" />
+        <div className="absolute inset-[22%] rounded-full border border-dashed border-line-strong" />
+        <div className="absolute inset-[10%] rounded-full border border-line" />
+        <div className="absolute inset-[44%] rounded-full bg-accent/80 shadow-[0_0_80px_20px_rgb(60_232_255/0.35)] blur-[2px]" />
       </div>
-      <div className="to-bg absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
     </div>
   );
 }
 
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  useHeroIntro(ref);
+
   return (
-    <section id="top" aria-labelledby="hero-heading" className="relative flex min-h-[100svh] flex-col">
+    <section
+      ref={ref}
+      id="top"
+      aria-labelledby="hero-heading"
+      className="relative flex min-h-[100svh] flex-col"
+    >
       <HeroBackdrop />
 
       <div className="container-x relative flex items-center justify-between pt-6">
-        <a href="#top" className="font-display text-lg font-bold" aria-label={`${profile.name}, home`}>
+        <a
+          data-intro
+          href="#top"
+          className="font-display text-lg font-bold"
+          aria-label={`${profile.name}, home`}
+        >
           SN<span className="text-accent">.</span>
         </a>
-        <StatusPill />
+        <div data-intro>
+          <StatusPill />
+        </div>
       </div>
 
       <div className="container-x relative flex flex-1 flex-col justify-center py-16">
-        <p className="eyebrow mb-6">{profile.title}</p>
+        <p data-intro className="eyebrow mb-6">
+          {profile.title}
+        </p>
         <h1
           id="hero-heading"
           className="text-[clamp(4rem,15vw,12rem)] leading-[0.86] font-bold tracking-[-0.055em]"
         >
-          {profile.firstName}
-          <br />
-          {profile.lastName}
-          <span className="text-accent drop-shadow-[0_0_24px_rgb(60_232_255/0.7)]">.</span>
+          <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
+            <span data-hero-line className="block">
+              {profile.firstName}
+            </span>
+          </span>
+          <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
+            <span data-hero-line className="block">
+              {profile.lastName}
+              <span className="text-accent drop-shadow-[0_0_24px_rgb(60_232_255/0.7)]">.</span>
+            </span>
+          </span>
         </h1>
-        <p className="text-text/90 mt-8 max-w-xl text-xl leading-snug sm:text-2xl">{profile.pitch}</p>
+        <p data-intro className="mt-8 max-w-xl text-xl leading-snug text-text/90 sm:text-2xl">
+          {profile.pitch}
+        </p>
 
-        <div className="mt-10 flex flex-wrap gap-3">
+        <div data-intro className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="#work">
             See my work
             <FiArrowDownRight
@@ -60,7 +112,7 @@ export function Hero() {
           </ButtonLink>
         </div>
 
-        <ul aria-label="Main technologies" className="mt-10 flex flex-wrap gap-2">
+        <ul data-intro aria-label="Main technologies" className="mt-10 flex flex-wrap gap-2">
           {heroChips.map((c) => (
             <li key={c}>
               <Chip label={c} size="sm" />
@@ -70,13 +122,19 @@ export function Hero() {
       </div>
 
       <div className="container-x relative flex items-end justify-between gap-6 pb-28 sm:pb-32">
-        <a href="#stats" className="eyebrow group hover:text-text flex items-center gap-3 transition-colors">
-          <span className="bg-line-strong relative h-10 w-px overflow-hidden" aria-hidden="true">
-            <span className="bg-accent absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_1.8s_ease-in-out_infinite]" />
+        <a
+          data-intro
+          href="#stats"
+          className="eyebrow group flex items-center gap-3 transition-colors hover:text-text"
+        >
+          <span className="relative h-10 w-px overflow-hidden bg-line-strong" aria-hidden="true">
+            <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_1.8s_ease-in-out_infinite] bg-accent" />
           </span>
           Scroll
         </a>
-        <GestureButton />
+        <div data-intro>
+          <GestureButton />
+        </div>
       </div>
     </section>
   );

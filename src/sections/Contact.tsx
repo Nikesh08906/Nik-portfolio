@@ -3,6 +3,7 @@ import { FiCopy, FiDownload, FiArrowUpRight } from 'react-icons/fi';
 import { isTodo, profile, socials } from '../data/content';
 import { ButtonLink } from '../components/Button';
 import { buttonClass } from '../lib/buttonClass';
+import { RevealText } from '../components/RevealText';
 import { SocialIcon } from '../components/SocialIcon';
 import { useToast } from '../components/toast-context';
 import { copyText } from '../lib/clipboard';
@@ -57,15 +58,15 @@ function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="border-line bg-surface flex flex-col gap-4 rounded-3xl border p-6 sm:p-8"
+      className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6 sm:p-8"
       aria-describedby="form-status"
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-muted flex flex-col gap-2 text-sm">
+        <label className="flex flex-col gap-2 text-sm text-muted">
           Name
           <input name="name" required autoComplete="name" className={field} placeholder="Your name" />
         </label>
-        <label className="text-muted flex flex-col gap-2 text-sm">
+        <label className="flex flex-col gap-2 text-sm text-muted">
           Email
           <input
             name="email"
@@ -77,7 +78,7 @@ function ContactForm() {
           />
         </label>
       </div>
-      <label className="text-muted flex flex-col gap-2 text-sm">
+      <label className="flex flex-col gap-2 text-sm text-muted">
         Message
         <textarea
           name="message"
@@ -127,21 +128,21 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="container-x section-y">
-      <p className="eyebrow mb-5 flex items-center gap-3">
+      <p data-reveal className="eyebrow mb-5 flex items-center gap-3">
         <span className="text-accent">05</span>
-        <span aria-hidden="true" className="bg-line-strong h-px w-8" />
+        <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
         Contact
       </p>
-      <h2
+      <RevealText
         id="contact-heading"
+        text="Let’s talk"
+        suffix={<span className="text-accent">.</span>}
         className="text-[clamp(4rem,14vw,11rem)] leading-[0.88] font-bold tracking-[-0.05em]"
-      >
-        Let’s talk<span className="text-accent">.</span>
-      </h2>
+      />
 
       <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="flex flex-col gap-10 lg:col-span-5">
-          <p className="text-muted max-w-md text-lg">
+        <div data-reveal className="flex flex-col gap-10 lg:col-span-5">
+          <p className="max-w-md text-lg text-muted">
             Hiring, collaborating, or just curious about gesture interfaces? My inbox is open. I usually reply
             within a day (IST).
           </p>
@@ -152,18 +153,18 @@ export function Contact() {
               {hasEmail ? (
                 <a
                   href={`mailto:${profile.email}`}
-                  className="text-text hover:text-accent font-mono text-lg break-all transition-colors sm:text-xl"
+                  className="font-mono text-lg break-all text-text transition-colors hover:text-accent sm:text-xl"
                 >
                   {profile.email}
                 </a>
               ) : (
-                <span className="text-muted font-mono text-lg">{profile.email}</span>
+                <span className="font-mono text-lg text-muted">{profile.email}</span>
               )}
               <button
                 type="button"
                 onClick={copyEmail}
                 disabled={!hasEmail}
-                className="border-line-strong text-muted hover:border-accent/60 hover:text-accent inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm transition-colors disabled:opacity-40"
+                className="inline-flex items-center gap-2 rounded-full border border-line-strong px-3.5 py-2 text-sm text-muted transition-colors hover:border-accent/60 hover:text-accent disabled:opacity-40"
               >
                 <FiCopy aria-hidden="true" />
                 Copy
@@ -181,7 +182,7 @@ export function Contact() {
                       href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group border-line hover:text-accent flex items-center justify-between border-b py-4 text-lg transition-colors"
+                      className="group flex items-center justify-between border-b border-line py-4 text-lg transition-colors hover:text-accent"
                     >
                       <span className="flex items-center gap-3">
                         <SocialIcon icon={s.icon} className="text-muted group-hover:text-accent" />
@@ -189,7 +190,7 @@ export function Contact() {
                       </span>
                       <FiArrowUpRight
                         aria-hidden="true"
-                        className="text-muted group-hover:text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
                       />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
@@ -207,7 +208,7 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div data-reveal className="lg:col-span-7">
           <ContactForm />
         </div>
       </div>

@@ -9,10 +9,9 @@ export function Work() {
         id="work-heading"
         index="01"
         eyebrow="Selected work"
+        title="Software that reacts to people, not just clicks."
         intro="Three projects, each shown as the problem it solves and the pipeline behind it."
-      >
-        Software that reacts to people, not just clicks.
-      </SectionHeading>
+      />
       <div className="flex flex-col gap-24 md:gap-32">
         {featuredProjects.map((p, i) => (
           <ProjectCard key={p.id} project={p} index={i} />

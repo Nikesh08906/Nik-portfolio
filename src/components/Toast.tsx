@@ -34,9 +34,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="border-accent/30 bg-surface/95 text-text flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-sm shadow-[0_10px_40px_-10px_rgb(60_232_255/0.35)] backdrop-blur-md"
+              className="flex items-center gap-2.5 rounded-full border border-accent/30 bg-surface/95 px-4 py-2.5 text-sm text-text shadow-[0_10px_40px_-10px_rgb(60_232_255/0.35)] backdrop-blur-md"
             >
-              <span aria-hidden="true" className="bg-accent size-1.5 rounded-full" />
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
               {toast.message}
             </motion.p>
           )}

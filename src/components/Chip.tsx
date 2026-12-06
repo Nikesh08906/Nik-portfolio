@@ -13,15 +13,15 @@ export function Chip({ label, icon: Icon, size = 'md', className }: Props) {
   return (
     <span
       className={cn(
-        'border-line bg-surface/60 text-text/90 hover:border-accent/50 hover:text-text hover:shadow-glow inline-flex items-center gap-2 rounded-full border transition-[border-color,box-shadow,color] duration-300',
+        'inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 text-text/90 transition-[border-color,box-shadow,color] duration-300 hover:border-accent/50 hover:text-text hover:shadow-glow',
         size === 'sm' ? 'px-3 py-1 font-mono text-[11px] tracking-wide' : 'px-3.5 py-2 text-sm',
         className,
       )}
     >
       {Icon ? (
-        <Icon aria-hidden="true" className="text-muted size-4 shrink-0" />
+        <Icon aria-hidden="true" className="size-4 shrink-0 text-muted" />
       ) : size === 'md' ? (
-        <span aria-hidden="true" className="text-muted font-mono text-[10px]">
+        <span aria-hidden="true" className="font-mono text-[10px] text-muted">
           {label.slice(0, 2).toUpperCase()}
         </span>
       ) : null}

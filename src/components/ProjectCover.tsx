@@ -32,7 +32,7 @@ export function ProjectCover({ seed }: { seed: string }) {
   }, [seed]);
 
   return (
-    <svg viewBox="0 0 400 250" className="bg-schematic bg-surface-2 size-full" aria-hidden="true">
+    <svg viewBox="0 0 400 250" className="bg-schematic size-full bg-surface-2" aria-hidden="true">
       <defs>
         <radialGradient id={`g-${hash(seed)}`}>
           <stop offset="0" stopColor="#3ce8ff" stopOpacity="0.35" />
