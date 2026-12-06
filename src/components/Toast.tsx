@@ -15,7 +15,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const show = useCallback((message: string) => {
     window.clearTimeout(timer.current);
     setToast({ id: Date.now(), message });
-    timer.current = window.setTimeout(() => setToast(null), 2600);
+    // longer messages stay up longer so they can be read in full
+    timer.current = window.setTimeout(() => setToast(null), Math.min(7000, 2200 + message.length * 45));
   }, []);
 
   return (
