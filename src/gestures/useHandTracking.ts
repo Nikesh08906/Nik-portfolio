@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import type { HandLandmarker } from '@mediapipe/tasks-vision';
-import type { Landmark } from './gestureClassifier';
+import type { Landmark } from './classifyGesture';
 
 interface Handlers {
   /** Camera is live and the model is loaded. */

@@ -1,26 +1,21 @@
 import { LazyMotion, MotionConfig } from 'framer-motion';
 import { Cursor } from './components/Cursor';
-import { Navbar } from './components/Navbar';
-import { Preloader } from './components/Preloader';
+import { Dock } from './components/Dock';
 import { ToastProvider } from './components/Toast';
+import { TopBar } from './components/TopBar';
 import { GestureProvider } from './gestures/GestureProvider';
-import { useScrollReveals } from './hooks/useScrollReveals';
-import { useSmoothScroll } from './hooks/useSmoothScroll';
-import { Contact } from './sections/Contact';
+import { Contact } from './sections/Contact/Contact';
 import { Footer } from './sections/Footer';
-import { Hero } from './sections/Hero';
-import { Journey } from './sections/Journey';
-import { Projects } from './sections/Projects';
+import { Hero } from './sections/Hero/Hero';
+import { Journey } from './sections/Journey/Journey';
+import { Projects } from './sections/Projects/Projects';
 import { Stats } from './sections/Stats';
 import { Toolbox } from './sections/Toolbox';
-import { Work } from './sections/Work';
+import { Work } from './sections/Work/Work';
 
 const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
 
 export default function App() {
-  useSmoothScroll();
-  useScrollReveals();
-
   return (
     <LazyMotion features={loadMotionFeatures} strict>
       <MotionConfig reducedMotion="user">
@@ -28,11 +23,12 @@ export default function App() {
           <GestureProvider>
             <a
               href="#main"
-              className="fixed top-3 left-3 z-[80] -translate-y-20 rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg focus:translate-y-0"
+              className="btn btn-accent btn-sm fixed top-3 left-3 z-[90] -translate-y-20 focus:translate-y-0"
             >
               Skip to content
             </a>
             <div className="grain" aria-hidden="true" />
+            <TopBar />
             <main id="main">
               <Hero />
               <Stats />
@@ -43,9 +39,8 @@ export default function App() {
               <Contact />
             </main>
             <Footer />
-            <Navbar />
+            <Dock />
             <Cursor />
-            <Preloader />
           </GestureProvider>
         </ToastProvider>
       </MotionConfig>

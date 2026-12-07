@@ -1,4 +1,4 @@
-import { scrollToTarget } from './lenis';
+import { scrollToTarget } from './scroll';
 
 /** Page sections in order, for gesture swipes. */
 export const SECTION_IDS = ['top', 'stats', 'work', 'projects', 'journey', 'toolbox', 'contact'] as const;

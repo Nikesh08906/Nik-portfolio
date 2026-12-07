@@ -81,8 +81,10 @@ Lighthouse 13 (local production build, Vercel-like headers):
 
 ## Build phases
 
-- [x] Phase 1 — setup, design system, navbar, all sections with static content
-- [x] Phase 2 — GSAP/Lenis scroll animations, preloader, custom cursor
-- [x] Phase 3 — 3D hero scene
-- [x] Phase 4 — gesture mode (MediaPipe)
-- [x] Phase 5 — responsive polish, performance, SEO, Vercel deploy
+v1 (all five phases) is on `main`. v2, **The Gesture Lab**, is being built in phases:
+
+- [x] P1 — setup, design system, global UI (top bar, lights switch, sound toggle, dock, mobile menu, cursor), all sections static
+- [ ] P2 — Lenis + GSAP reveals, pinned sections, stat count-up, journey MotionPath pulse, preloader
+- [ ] P3 — 3D lab bench (lamp, mug, servo, holo-hand), interactions, scroll fly-in
+- [ ] P4 — gesture mode on the bench + Web Audio sounds
+- [ ] P5 — draggable notice board, mobile, performance, a11y, SEO, Vercel

@@ -2,7 +2,7 @@
  * Renders the social preview image (public/og.png, 1200×630) and the iOS home-screen icon
  * (public/apple-touch-icon.png, 180×180) from the content in src/data/content.ts.
  *
- * Run it again after changing your name, title or pitch:
+ * Run it again after changing your name, title or hero line:
  *   npx -y playwright@1 install chromium   (once, if Playwright has no browser yet)
  *   node scripts/make-og.mjs
  *
@@ -31,7 +31,7 @@ const field = (name) => content.match(new RegExp(`${name}: '([^']*)'`))?.[1] ?? 
 const firstName = field('firstName');
 const lastName = field('lastName');
 const title = field('title');
-const pitch = field('pitch');
+const pitch = field('heroLine');
 
 const font = (pkg, file) =>
   `data:font/woff2;base64,${readFileSync(join(root, 'node_modules/@fontsource-variable', pkg, 'files', file)).toString('base64')}`;

@@ -1,35 +1,28 @@
 import type { ReactNode } from 'react';
 import { cn } from '../lib/cn';
-import { RevealText } from './RevealText';
 
 interface Props {
+  /** "03" */
   index: string;
-  eyebrow: string;
+  /** "Selected work" */
+  label: string;
   id: string;
-  title: string;
+  title: ReactNode;
   intro?: ReactNode;
   className?: string;
 }
 
-/** Mono eyebrow ("02 — SELECTED WORK") + large display heading that reveals word by word + optional intro. */
-export function SectionHeading({ index, eyebrow, id, title, intro, className }: Props) {
+/** Every section opens the same way: a mono eyebrow ("03 — SELECTED WORK"), a heading, an optional line. */
+export function SectionHeading({ index, label, id, title, intro, className }: Props) {
   return (
-    <header className={cn('mb-14 max-w-3xl md:mb-20', className)}>
-      <p data-reveal className="eyebrow mb-5 flex items-center gap-3">
-        <span className="text-accent">{index}</span>
-        <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
-        {eyebrow}
+    <header className={cn('flex flex-col gap-5', className)}>
+      <p className="eyebrow">
+        <span className="text-accent">{index}</span> — {label}
       </p>
-      <RevealText
-        id={id}
-        text={title}
-        className="text-4xl leading-[1.02] font-semibold sm:text-5xl md:text-6xl"
-      />
-      {intro && (
-        <p data-reveal className="mt-6 max-w-xl text-lg text-muted">
-          {intro}
-        </p>
-      )}
+      <h2 id={id} className="max-w-3xl text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[0.98]">
+        {title}
+      </h2>
+      {intro && <p className="max-w-xl text-lg leading-relaxed text-muted">{intro}</p>}
     </header>
   );
 }

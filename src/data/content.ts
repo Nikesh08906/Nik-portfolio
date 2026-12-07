@@ -1,9 +1,9 @@
 /**
  * ─────────────────────────────────────────────────────────────────────────────
- *  ALL SITE CONTENT LIVES HERE.
- *  Edit this file to change any text, project, stat, milestone or link.
- *  Anything still marked `TODO` needs your real details.
- *  Links whose value starts with "TODO" are hidden automatically on the site.
+ *  THE GESTURE LAB: ALL SITE CONTENT LIVES HERE.
+ *  Edit this file to change any text, number, project, milestone or link.
+ *  Search for "TODO" to find what still needs your real details.
+ *  A link whose value starts with "TODO" is never rendered as a link.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -46,48 +46,6 @@ export type IconKey =
   | 'linux'
   | 'postman';
 
-export interface Social {
-  label: string;
-  href: string;
-  icon: 'github' | 'linkedin' | 'youtube' | 'email';
-}
-
-export interface PipelineStep {
-  label: string;
-  /** small mono caption under the box */
-  detail: string;
-}
-
-export interface FeaturedProject {
-  id: string;
-  category: string;
-  title: string;
-  problem: string;
-  pipeline: PipelineStep[];
-  outcomes: { value: string; label: string }[];
-  tech: string[];
-  github: string;
-  demo: string;
-}
-
-export interface MiniProject {
-  title: string;
-  description: string;
-  tags: string[];
-  /** optional image in /public/projects, e.g. "/projects/foo.webp" */
-  image?: string;
-  /** optional short muted loop in /public/projects, e.g. "/projects/foo.mp4" */
-  video?: string;
-  github: string;
-  demo: string;
-}
-
-export interface Milestone {
-  date: string;
-  title: string;
-  description: string;
-}
-
 /** True for any value you haven't filled in yet. */
 export const isTodo = (value: string | undefined | null): boolean =>
   !value || value.trim().toUpperCase().startsWith('TODO');
@@ -98,221 +56,356 @@ export const profile = {
   name: 'Sri Nikesh',
   firstName: 'Sri',
   lastName: 'Nikesh',
-  title: 'AI & Full Stack Developer', // TODO: confirm your title
+  initials: 'SN',
+  title: 'AI Engineer & Full Stack Developer', // TODO: confirm your title
   city: 'TODO: City', // TODO: your city
   country: 'India',
   timezone: 'Asia/Kolkata',
   timezoneLabel: 'IST',
-  status: 'Open to work', // TODO: e.g. "Student at X", "Open to work", "Freelance"
-  pitch: 'I build AI tools you can control with your hands.', // TODO: confirm
-  bio: 'TODO: 2–3 lines about you — what you study or do, what you love building, and what you want to work on next.',
+  status: 'Open to work', // TODO: e.g. "Student at X" or "Open to work"
+  available: true, // drives the green "available" dot in the dock
+  heroLine: 'I build software you control with your hands.', // ≤10 words. TODO: confirm
+  subLine:
+    'TODO: one sentence on what you do and for whom, e.g. "AI engineer turning webcams, models and browsers into tools people can feel."',
   email: 'TODO: you@example.com',
-  resume: '/resume.pdf', // TODO: drop your résumé at public/resume.pdf
-  siteUrl: 'TODO: https://your-domain.vercel.app', // TODO: your live URL (until then Vercel's production URL is used)
+  resume: '/resume.pdf', // TODO: put your résumé at public/resume.pdf
+  siteUrl: 'TODO: https://your-domain.vercel.app', // until set, a Vercel build uses its production URL
   sourceUrl: 'https://github.com/Nikesh08906/Nik-portfolio',
-  /** Formspree form id (the part after formspree.io/f/). Leave TODO to use a mailto: fallback. */
-  formspreeId: 'TODO: formspree id',
 };
 
 export const heroChips = ['Python', 'TypeScript', 'React', 'MediaPipe', 'Three.js']; // TODO: confirm
 
+export interface Social {
+  label: string;
+  handle: string;
+  href: string;
+  icon: 'github' | 'linkedin' | 'youtube';
+}
+
 export const socials: Social[] = [
-  { label: 'GitHub', href: 'https://github.com/Nikesh08906', icon: 'github' }, // TODO: confirm
-  { label: 'LinkedIn', href: 'TODO: https://www.linkedin.com/in/your-handle', icon: 'linkedin' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@petlove113', icon: 'youtube' },
+  { label: 'GitHub', handle: '@Nikesh08906', href: 'https://github.com/Nikesh08906', icon: 'github' },
+  {
+    label: 'LinkedIn',
+    handle: 'TODO: your handle',
+    href: 'TODO: https://www.linkedin.com/in/your-handle',
+    icon: 'linkedin',
+  },
+  { label: 'YouTube', handle: '@petlove113', href: 'https://www.youtube.com/@petlove113', icon: 'youtube' },
 ];
 
 /** Search results and link previews (the preview image is public/og.png: see scripts/make-og.mjs). */
 export const seo = {
   title: `${profile.name} — ${profile.title}`,
   description:
-    'Portfolio of Sri Nikesh, an AI and full stack developer who builds AI tools you can control with your hands. Selected work: Naniksa, AHAL AI and more.',
-  ogImageAlt: 'Sri Nikesh, AI & Full Stack Developer: I build AI tools you can control with your hands.',
+    'Sri Nikesh builds software you control with your hands: gesture-driven AI tools like Naniksa, plus AHAL AI and hackathon work. Step into the Gesture Lab.',
+  ogImageAlt: `${profile.name}, ${profile.title}: ${profile.heroLine}`,
   locale: 'en_IN',
 };
 
-// ─── NAV ────────────────────────────────────────────────────────────────────
+// ─── NAVIGATION ─────────────────────────────────────────────────────────────
 
+/** The floating dock (and the mobile menu). `id` is the section's element id. */
 export const navLinks = [
+  { id: 'top', label: 'Home' },
   { id: 'work', label: 'Work' },
   { id: 'projects', label: 'Projects' },
   { id: 'journey', label: 'Journey' },
-  { id: 'toolbox', label: 'Toolbox' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
-// ─── STATS ──────────────────────────────────────────────────────────────────
+// ─── HERO ───────────────────────────────────────────────────────────────────
+
+export const heroHint = 'Click the lamp · drag the mug · wave at the camera';
+
+/** What the monitor on the bench types out, as code. Keep lines short (they wrap on small monitors). */
+export const terminalIntro = [
+  'const me = {',
+  "  name: 'Sri Nikesh',",
+  "  builds: 'software you control by hand',",
+  "  stack: ['Python', 'TS', 'MediaPipe'],",
+  '};',
+];
+
+// ─── 02 STATS ───────────────────────────────────────────────────────────────
 
 export const stats: { value: number; suffix?: string; label: string }[] = [
   { value: 4, suffix: '+', label: 'AI projects built' }, // TODO: confirm
   { value: 2, label: 'Hackathons in Dec 2026' }, // TODO: confirm
-  { value: 21, label: 'Hand landmarks tracked live in Naniksa' },
-  { value: 1, label: 'Laptop you can drive without touching it' },
+  { value: 21, label: 'Hand landmarks Naniksa tracks per frame' },
+  { value: 0, label: 'Extra hardware needed to drive a laptop by hand' },
 ];
 
-// ─── FEATURED WORK ──────────────────────────────────────────────────────────
+// ─── 03 SELECTED WORK ───────────────────────────────────────────────────────
 
-export const featuredProjects: FeaturedProject[] = [
+export interface CaseStudy {
+  id: string;
+  /** small label, e.g. "Computer vision" */
+  category: string;
+  /** the project's name */
+  name: string;
+  /** an outcome, a human benefit, not a feature name */
+  title: string;
+  /** one line: the problem */
+  problem: string;
+  /** each step lights up in turn; `detail` is the small mono caption */
+  pipeline: { label: string; detail: string }[];
+  /** two big numbers */
+  metrics: { value: string; unit?: string; label: string }[];
+  tags: string[];
+  github: string;
+  live: string;
+}
+
+export const caseStudies: CaseStudy[] = [
   {
     id: 'naniksa',
     category: 'Computer vision · HCI',
-    title: 'Naniksa',
-    problem: 'Control a laptop without touching it — using only hand gestures seen through the webcam.',
+    name: 'Naniksa',
+    title: 'Run your laptop without touching it.',
+    problem: 'Mouse and trackpad are the only way in. Naniksa reads your hand through the webcam instead.',
     pipeline: [
-      { label: 'Webcam', detail: 'live video frames' },
-      { label: 'MediaPipe Hands', detail: '21 landmarks / hand' },
+      { label: 'Webcam', detail: 'live frames' },
+      { label: 'MediaPipe', detail: '21 landmarks' },
       { label: 'Gesture classifier', detail: 'pinch · palm · swipe' },
-      { label: 'OS actions', detail: 'cursor · click · scroll' },
+      { label: 'Smoothing', detail: 'jitter filter' },
+      { label: 'OS action', detail: 'cursor · click · scroll' },
     ],
-    outcomes: [
+    metrics: [
       { value: 'TODO', label: 'gestures supported' }, // TODO: e.g. "6"
-      { value: 'TODO', label: 'average FPS on a laptop CPU' }, // TODO: e.g. "30"
-      { value: '0', label: 'extra hardware needed' },
+      { value: 'TODO', unit: 'ms', label: 'hand-to-action latency' }, // TODO: e.g. "45"
     ],
-    tech: ['Python', 'OpenCV', 'MediaPipe'], // TODO: confirm, e.g. add PyAutoGUI
+    tags: ['Python', 'OpenCV', 'MediaPipe'], // TODO: confirm, e.g. add PyAutoGUI
     github: 'TODO: https://github.com/Nikesh08906/naniksa',
-    demo: 'TODO: demo video link',
+    live: 'TODO: demo video link',
   },
   {
     id: 'ahal-ai',
     category: 'TODO: category, e.g. "AI assistant"',
-    title: 'AHAL AI',
+    name: 'AHAL AI',
+    title: 'TODO: the outcome for its users, e.g. "Answers in seconds, not searches."',
     problem: 'TODO: the one-line problem AHAL AI solves.',
     pipeline: [
       { label: 'TODO: input', detail: 'TODO' },
       { label: 'TODO: model', detail: 'TODO' },
       { label: 'TODO: output', detail: 'TODO' },
     ],
-    outcomes: [{ value: 'TODO', label: 'TODO: a result or metric' }],
-    tech: ['TODO: stack'],
+    metrics: [
+      { value: 'TODO', label: 'TODO: a result' },
+      { value: 'TODO', label: 'TODO: a second result' },
+    ],
+    tags: ['TODO: stack'],
     github: 'TODO: GitHub link',
-    demo: 'TODO: live demo link',
+    live: 'TODO: live link',
   },
   {
-    id: 'innodata',
-    category: 'Hackathon · Visual Task Factory track',
-    title: 'Innodata AI Hackathon 2026',
+    id: 'visual-task-factory',
+    category: 'Hackathon · Innodata AI Hackathon 2026',
+    name: 'Visual Task Factory',
+    title: 'TODO: the outcome, e.g. "Turns screenshots into ready-to-run tasks."',
     problem: 'TODO: the problem your team tackled in the Visual Task Factory track.',
     pipeline: [
       { label: 'TODO: input', detail: 'TODO' },
       { label: 'TODO: processing', detail: 'TODO' },
       { label: 'TODO: output', detail: 'TODO' },
     ],
-    outcomes: [{ value: 'TODO', label: 'TODO: placement, score or result' }],
-    tech: ['TODO: stack'],
+    metrics: [
+      { value: 'TODO', label: 'TODO: placement or score' },
+      { value: 'TODO', label: 'TODO: a second result' },
+    ],
+    tags: ['TODO: stack'],
     github: 'TODO: GitHub link',
-    demo: 'TODO: live demo link',
+    live: 'TODO: live link',
   },
 ];
 
-// ─── MORE PROJECTS ──────────────────────────────────────────────────────────
+// ─── 04 PROJECTS ────────────────────────────────────────────────────────────
+
+/** One line of the live demo. `delay` is the pause (ms) before it appears. */
+export type DemoLine =
+  | { kind: 'cmd'; text: string; delay?: number }
+  | { kind: 'out'; text: string; tone?: 'ok' | 'muted' | 'accent'; delay?: number }
+  | { kind: 'typing'; delay?: number };
+
+export const liveDemo = {
+  project: 'Naniksa', // TODO: the project to feature
+  title: 'Naniksa, running.',
+  caption: 'A replay of a gesture session. Each line is an action Naniksa sends to the OS.', // TODO: confirm
+  window: 'naniksa — session',
+  // TODO: replace with lines copied from a real Naniksa session log.
+  script: [
+    { kind: 'cmd', text: 'python naniksa.py --camera 0' },
+    { kind: 'out', text: 'camera ready · tracking 1 hand', tone: 'muted', delay: 500 },
+    { kind: 'typing', delay: 400 },
+    { kind: 'out', text: 'open palm   → move cursor', tone: 'ok', delay: 700 },
+    { kind: 'out', text: 'pinch       → left click', tone: 'ok', delay: 600 },
+    { kind: 'out', text: 'swipe up    → scroll up', tone: 'ok', delay: 600 },
+    { kind: 'out', text: 'two fingers → right click', tone: 'ok', delay: 600 }, // TODO: confirm gesture
+    { kind: 'typing', delay: 300 },
+    { kind: 'out', text: 'session closed · camera released', tone: 'accent', delay: 700 },
+  ] satisfies DemoLine[] as DemoLine[],
+  github: 'TODO: https://github.com/Nikesh08906/naniksa',
+};
+
+export interface MiniProject {
+  title: string;
+  line: string;
+  tags: string[];
+  /** optional muted loop in /public/projects, e.g. "/projects/foo.mp4", played on hover */
+  video?: string;
+  /** optional still in /public/projects, e.g. "/projects/foo.webp" */
+  poster?: string;
+  github: string;
+  live: string;
+}
 
 export const moreProjects: MiniProject[] = [
   {
-    title: 'This portfolio',
-    description: 'A portfolio you can scroll and click with hand gestures, running fully in the browser.',
+    title: 'The Gesture Lab',
+    line: 'This portfolio: a 3D lab you can drive with your real hand, in the browser.',
     tags: ['React', 'Three.js', 'MediaPipe'],
     github: 'https://github.com/Nikesh08906/Nik-portfolio',
-    demo: 'TODO: live link',
+    live: 'TODO: live link',
   },
   {
     title: 'TODO: project name',
-    description: 'TODO: one line on what it does.',
+    line: 'TODO: one line on what it does.',
     tags: ['TODO'],
     github: 'TODO',
-    demo: 'TODO',
+    live: 'TODO',
   },
   {
     title: 'TODO: project name',
-    description: 'TODO: one line on what it does.',
+    line: 'TODO: one line on what it does.',
     tags: ['TODO'],
     github: 'TODO',
-    demo: 'TODO',
+    live: 'TODO',
   },
 ];
 
-// ─── JOURNEY ────────────────────────────────────────────────────────────────
+// ─── 05 JOURNEY ─────────────────────────────────────────────────────────────
+
+export type MilestoneKind = 'Education' | 'Project' | 'Hackathon' | 'Next';
+
+export interface Milestone {
+  year: string;
+  kind: MilestoneKind;
+  title: string;
+  place: string;
+  line: string;
+}
 
 export const milestones: Milestone[] = [
   {
-    date: 'TODO: year',
+    year: 'TODO',
+    kind: 'Education',
     title: 'TODO: where it started',
-    description: 'TODO: e.g. first line of code, first project.',
+    place: 'TODO: school or college',
+    line: 'TODO: e.g. first line of code.',
   },
   {
-    date: 'TODO: year',
+    year: 'TODO',
+    kind: 'Project',
     title: 'Built Naniksa',
-    description: 'Gesture control for a laptop, from webcam to OS actions.',
-  }, // TODO: year
-  { date: 'TODO: year', title: 'Built AHAL AI', description: 'TODO: one line.' },
-  { date: '2026', title: 'Innodata AI Hackathon', description: 'Visual Task Factory track.' }, // TODO: month
+    place: 'Personal project',
+    line: 'Laptop control by hand gestures through the webcam.',
+  },
+  { year: 'TODO', kind: 'Project', title: 'Built AHAL AI', place: 'TODO: where', line: 'TODO: one line.' },
   {
-    date: 'Dec 2026',
+    year: '2026',
+    kind: 'Hackathon',
+    title: 'Innodata AI Hackathon',
+    place: 'Visual Task Factory track',
+    line: 'TODO: what you built or placed.',
+  },
+  {
+    year: '2026',
+    kind: 'Hackathon',
     title: 'HackerRank Orchestrate',
-    description: 'TODO: one line on what you built or learned.',
+    place: 'HackerRank · Dec 2026',
+    line: 'TODO: one line on what you built or learned.',
+  },
+  {
+    year: 'Next',
+    kind: 'Next',
+    title: 'Your team →',
+    place: 'TODO: Remote / City',
+    line: 'Looking for a team building things people can feel.', // TODO: confirm
   },
 ];
 
-export const nextMilestone = {
-  title: 'Next →',
-  description: 'Looking for my next team. Let’s build something people can feel.', // TODO: confirm
-};
+// ─── 06 TOOLBOX ─────────────────────────────────────────────────────────────
+// `usedIn` shows on hover. TODO: prune to what you use, and fill in where each is used.
 
-// ─── TOOLBOX ────────────────────────────────────────────────────────────────
-// TODO: prune each group to what you actually use.
+export interface Tool {
+  name: string;
+  icon?: IconKey;
+  usedIn?: string[];
+}
 
-export const toolbox: { group: string; skills: { name: string; icon?: IconKey }[] }[] = [
+export const toolbox: { group: string; tools: Tool[] }[] = [
   {
     group: 'Languages',
-    skills: [
-      { name: 'Python', icon: 'python' },
-      { name: 'TypeScript', icon: 'typescript' },
+    tools: [
+      { name: 'Python', icon: 'python', usedIn: ['Naniksa'] },
+      { name: 'TypeScript', icon: 'typescript', usedIn: ['The Gesture Lab'] },
       { name: 'JavaScript', icon: 'javascript' },
       { name: 'SQL', icon: 'sql' },
-      { name: 'HTML', icon: 'html' },
-      { name: 'CSS', icon: 'css' },
     ],
   },
   {
     group: 'Frontend',
-    skills: [
-      { name: 'React', icon: 'react' },
-      { name: 'Tailwind CSS', icon: 'tailwind' },
-      { name: 'Three.js', icon: 'threejs' },
-      { name: 'Framer Motion', icon: 'framer' },
-      { name: 'GSAP', icon: 'gsap' },
+    tools: [
+      { name: 'React', icon: 'react', usedIn: ['The Gesture Lab'] },
+      { name: 'Three.js', icon: 'threejs', usedIn: ['The Gesture Lab'] },
+      { name: 'GSAP', icon: 'gsap', usedIn: ['The Gesture Lab'] },
+      { name: 'Tailwind CSS', icon: 'tailwind', usedIn: ['The Gesture Lab'] },
     ],
   },
   {
     group: 'Backend',
-    skills: [
+    tools: [
       { name: 'Node.js', icon: 'nodejs' },
       { name: 'FastAPI', icon: 'fastapi' },
       { name: 'Flask', icon: 'flask' },
       { name: 'MongoDB', icon: 'mongodb' },
-      { name: 'PostgreSQL', icon: 'postgresql' },
     ],
   },
   {
     group: 'AI & ML',
-    skills: [
-      { name: 'MediaPipe', icon: 'mediapipe' },
-      { name: 'OpenCV', icon: 'opencv' },
+    tools: [
+      { name: 'MediaPipe', icon: 'mediapipe', usedIn: ['Naniksa', 'The Gesture Lab'] },
+      { name: 'OpenCV', icon: 'opencv', usedIn: ['Naniksa'] },
       { name: 'PyTorch', icon: 'pytorch' },
       { name: 'scikit-learn', icon: 'scikitlearn' },
-      { name: 'NumPy', icon: 'numpy' },
       { name: 'Hugging Face', icon: 'huggingface' },
     ],
   },
   {
     group: 'Tools',
-    skills: [
+    tools: [
       { name: 'Git', icon: 'git' },
-      { name: 'GitHub', icon: 'github' },
       { name: 'Docker', icon: 'docker' },
-      { name: 'Vercel', icon: 'vercel' },
+      { name: 'Vercel', icon: 'vercel', usedIn: ['The Gesture Lab'] },
       { name: 'Figma', icon: 'figma' },
       { name: 'Linux', icon: 'linux' },
     ],
   },
 ];
+
+// ─── 07 CONTACT ─────────────────────────────────────────────────────────────
+
+export const contact = {
+  /** Rendered as "Let's build." with the last word in italic accent. */
+  heading: ['Let’s', 'build.'],
+  line: 'Hiring, collaborating, or curious about gesture interfaces? My inbox is open.', // TODO: confirm
+  /** The pin-board on the right. */
+  board: {
+    badgeCta: 'Take my badge', // downloads a contact card (.vcf)
+    folderLabel: 'Résumé',
+    folderCta: 'Open file ↗',
+    polaroidPhoto: 'TODO: /me.webp', // TODO: a photo at public/me.webp (4:5)
+    polaroidCaption: 'late nights at the lab', // TODO: your own caption (shown handwritten)
+    polaroidHref: 'TODO: link the photo opens',
+    note: ['Open to', 'TODO: roles, e.g. AI / full stack roles', 'TODO: Remote / City'],
+  },
+};

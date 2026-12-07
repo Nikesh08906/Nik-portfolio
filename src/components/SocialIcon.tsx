@@ -1,11 +1,10 @@
-import { FaLinkedin } from 'react-icons/fa6';
-import { FiMail } from 'react-icons/fi';
+import { FaLinkedinIn } from 'react-icons/fa6';
 import { SiGithub, SiYoutube } from 'react-icons/si';
 import type { Social } from '../data/content';
 
-const map = { github: SiGithub, linkedin: FaLinkedin, youtube: SiYoutube, email: FiMail };
+const icons = { github: SiGithub, linkedin: FaLinkedinIn, youtube: SiYoutube } as const;
 
 export function SocialIcon({ icon, className }: { icon: Social['icon']; className?: string }) {
-  const Icon = map[icon];
+  const Icon = icons[icon];
   return <Icon aria-hidden="true" className={className} />;
 }

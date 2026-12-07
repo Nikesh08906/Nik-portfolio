@@ -8,7 +8,7 @@ import {
   type GestureFrame,
   type Landmark,
   type Pose,
-} from './gestureClassifier';
+} from './classifyGesture';
 import { useHandTracking } from './useHandTracking';
 
 const INTERACTIVE =

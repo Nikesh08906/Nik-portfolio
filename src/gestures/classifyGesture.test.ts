@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GestureClassifier, OneEuroFilter, type GestureEvent, type Landmark } from './gestureClassifier';
+import { GestureClassifier, OneEuroFilter, type GestureEvent, type Landmark } from './classifyGesture';
 
 /**
  * Builds a plausible 21-point hand in image space.

@@ -11,7 +11,7 @@ export function GestureButton() {
   if (!supported) return null;
 
   const on = status !== 'off';
-  const label = status === 'starting' ? 'Starting camera…' : on ? 'Gesture mode on' : 'Enable gesture mode';
+  const label = status === 'starting' ? 'Starting camera…' : on ? 'Gesture mode on' : 'Gesture mode';
 
   return (
     <div className="group relative inline-flex">
@@ -20,7 +20,7 @@ export function GestureButton() {
         aria-pressed={on}
         aria-describedby={tipId}
         onClick={on ? stop : start}
-        className="inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-accent-dim px-5 py-3 text-sm font-medium text-accent transition-shadow duration-300 hover:shadow-glow aria-pressed:bg-accent aria-pressed:text-bg"
+        className="btn btn-sm border border-accent/40 bg-accent/10 text-accent hover:shadow-glow aria-pressed:bg-accent aria-pressed:text-accent-ink"
       >
         <span aria-hidden="true" className="text-base">
           {status === 'starting' ? '⏳' : '✋'}
